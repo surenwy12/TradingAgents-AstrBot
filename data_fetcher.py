@@ -265,6 +265,8 @@ class DataFetcher:
             # akshare stock_hk_spot_em 使用原始代码（如 0700）
             # akshare stock_hk_hist 需要5位补零代码（如 00700）
             padded_code = self._pad_hk_code(code)
+            realtime_ok = False
+            hist_ok = False
             
             # === 1. 获取实时行情 ===
             realtime_text = ""
@@ -278,6 +280,7 @@ class DataFetcher:
                 
                 if spot_result is not None and not spot_result.empty:
                     row = spot_result.iloc[0]
+                    realtime_ok = True
                     realtime_text = f"""### 实时行情
 | 指标 | 数值 |
 |------|------|
@@ -317,6 +320,7 @@ class DataFetcher:
                 )
                 
                 if hist_df is not None and not hist_df.empty:
+                    hist_ok = True
                     # 最近5个交易日摘要
                     hist_text = "### 最近5个交易日\n"
                     for idx, row in hist_df.tail(5).iterrows():
@@ -340,8 +344,10 @@ class DataFetcher:
                 logger.warning(f"获取港股历史K线失败: {e}")
                 hist_text = f"### 历史K线\n获取失败: {str(e)}\n"
             
-            if not realtime_text and not hist_text:
-                return f"暂无港股{code}的行情数据"
+            if not realtime_ok and not hist_ok:
+                return (
+                    f"获取港股数据失败: 港股{code}.HK的实时行情和历史K线均获取失败"
+                )
             
             return f"""## 港股市场数据
 
@@ -1252,15 +1258,27 @@ class DataFetcher:
             '获取失败', '未安装', '无法获取', '不可用',
             'akshare和yfinance均不可用',
             '需要付费数据源',
+            '数据获取失败', '暂无港股新闻数据（获取失败',
+            '暂无港股情绪数据（获取失败', 'Too Many Requests',
+            'Rate limited', 'RemoteDisconnected', 'Connection aborted',
+        ]
+
+        soft_failure_prefixes = [
+            '暂无',
         ]
 
         data_stripped = data.strip()
         data_first_line = data_stripped.split('\n')[0].strip()
 
-        # 仅在数据较短（可能是错误消息）时做关键词检测
-        if len(data_stripped) < 200:
-            for kw in failure_keywords:
-                if kw in data_stripped:
+        # 无论文本长短，都检测失败关键词；因为很多抓取函数会把失败包装成长 Markdown 文本
+        for kw in failure_keywords:
+            if kw in data_stripped:
+                return {'valid': False, 'reason': data_first_line}
+
+        # 对“暂无xxx数据”类结果做更严格识别：对关键源按失败处理
+        if source_name in ('市场数据', '基本面数据', '新闻数据'):
+            for prefix in soft_failure_prefixes:
+                if data_first_line.startswith(prefix) or data_stripped.startswith(prefix):
                     return {'valid': False, 'reason': data_first_line}
 
         return {'valid': True, 'reason': ''}

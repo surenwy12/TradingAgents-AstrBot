@@ -1,0 +1,67 @@
+[2026-04-05 23:51:21.920] [Core] [INFO] [routes.plugin:548]: 正在安装用户上传的插件 TradingAgents-AstrBot.zip
+[2026-04-05 23:51:22.088] [Core] [INFO] [star.updator:58]: 正在解压压缩包: /AstrBot/data/temp/plugin_upload_TradingAgents-AstrBot.zip
+[2026-04-05 23:51:22.220] [Core] [INFO] [star.updator:73]: 删除临时文件: /AstrBot/data/temp/plugin_upload_TradingAgents-AstrBot.zip 和 /AstrBot/data/plugins/plugin_upload_r32hxjrq/TradingAgents-AstrBot/
+[2026-04-05 23:51:22.227] [Core] [WARN] [v4.22.3] [star.star_manager:1658]: 删除插件压缩包失败: [Errno 2] No such file or directory: '/AstrBot/data/temp/plugin_upload_TradingAgents-AstrBot.zip'
+[2026-04-05 23:51:22.452] [Core] [INFO] [star.star_manager:129]: 插件 astrbot_plugin_tradingagents 的依赖已满足，跳过安装。
+[2026-04-05 23:51:22.456] [Core] [INFO] [star.star_manager:782]: 正在载入插件 astrbot_plugin_tradingagents ...
+[2026-04-05 23:51:22.489] [Core] [INFO] [star.star_manager:866]: Plugin astrbot_plugin_tradingagents (1.1.0) by YYY7C: 基于多智能体辩论架构的 AstrBot 金融分析插件，支持 A 股、港股、美股的智能分析报告生成。
+[2026-04-05 23:51:22.489] [Plug] [INFO] [astrbot_plugin_tradingagents.main:22]: TradingAssistantPlugin 初始化中...
+[2026-04-05 23:51:22.489] [Plug] [INFO] [astrbot_plugin_tradingagents.main:59]: LLM配置已加载，模型: Kimi-K2.5, 超时: 300s
+[2026-04-05 23:51:22.492] [Core] [INFO] [routes.plugin:559]: 安装插件 TradingAgents-AstrBot.zip 成功
+[2026-04-05 23:51:33.754] [Core] [INFO] [core.event_bus:61]: [default] [surenwy(aiocqhttp)] 俗人王也/3314229755: /股票 002100 
+[2026-04-05 23:51:33.760] [Plug] [INFO] [astrbot_plugin_tradingagents.data_fetcher:47]: 🔧 检测到 curl_cffi，将使用它来模拟真实浏览器 TLS 指纹
+[2026-04-05 23:51:33.760] [Plug] [INFO] [astrbot_plugin_tradingagents.data_fetcher:55]: 🔧 AKShare 已配置 curl_cffi 模拟真实浏览器（Chrome 120）
+[2026-04-05 23:51:33.760] [Plug] [INFO] [astrbot_plugin_tradingagents.data_fetcher:60]: ✅ AKShare 初始化完成
+[2026-04-05 23:51:33.773] [Plug] [INFO] [astrbot_plugin_tradingagents.main:192]: 开始分析股票: 002100
+[2026-04-05 23:51:33.774] [Plug] [INFO] [astrbot_plugin_tradingagents.trading_graph_langgraph:442]: 开始分析: 天康生物 (SZ002100)
+[2026-04-05 23:51:33.776] [Plug] [INFO] [astrbot_plugin_tradingagents.trading_graph_langgraph:174]: 开始预取数据: SZ002100
+[2026-04-05 23:51:33.776] [Plug] [INFO] [astrbot_plugin_tradingagents.data_fetcher:73]: akshare 已可用
+[2026-04-05 23:51:33.776] [Plug] [INFO] [astrbot_plugin_tradingagents.data_fetcher:140]: 尝试获取A股数据 (尝试 1/3): 002100
+[2026-04-05 23:51:33.879] [Plug] [WARN] [v4.22.3] [astrbot_plugin_tradingagents.data_fetcher:159]: 尝试 1 失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-04-05 23:51:34.881] [Plug] [INFO] [astrbot_plugin_tradingagents.data_fetcher:140]: 尝试获取A股数据 (尝试 2/3): 002100
+[2026-04-05 23:51:34.971] [Plug] [WARN] [v4.22.3] [astrbot_plugin_tradingagents.data_fetcher:159]: 尝试 2 失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-04-05 23:51:36.973] [Plug] [INFO] [astrbot_plugin_tradingagents.data_fetcher:140]: 尝试获取A股数据 (尝试 3/3): 002100
+[2026-04-05 23:51:37.070] [Plug] [WARN] [v4.22.3] [astrbot_plugin_tradingagents.data_fetcher:159]: 尝试 3 失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-04-05 23:51:37.072] [Plug] [WARN] [v4.22.3] [astrbot_plugin_tradingagents.trading_graph_langgraph:197]: 数据预取不完整: ['市场数据']
+[2026-04-05 23:51:37.075] [Plug] [INFO] [astrbot_plugin_tradingagents.trading_graph_langgraph:458]: [进度] 节点完成: data_prefetch (天康生物)
+[2026-04-05 23:51:37.075] [Plug] [INFO] [astrbot_plugin_tradingagents.main:183]: [进度] data_prefetch: ❌ 数据源不齐全，无法继续分析
+[2026-04-05 23:51:37.311] [Plug] [INFO] [astrbot_plugin_tradingagents.trading_graph_langgraph:360]: 生成最终报告: SZ002100
+[2026-04-05 23:51:37.311] [Plug] [INFO] [astrbot_plugin_tradingagents.trading_graph_langgraph:458]: [进度] 节点完成: report_generator (天康生物)
+[2026-04-05 23:51:37.311] [Plug] [INFO] [astrbot_plugin_tradingagents.main:183]: [进度] report_generator: 📝 正在生成最终报告...
+[2026-04-05 23:51:37.564] [Plug] [WARN] [v4.22.3] [astrbot_plugin_tradingagents.main:197]: 分析因数据不完整而终止: 002100
+[2026-04-05 23:51:37.566] [Core] [INFO] [respond.stage:184]: Prepare to send - 俗人王也/3314229755: ❌ 数据源不齐全，无法进行分析。
+
+**缺失的信息源**:
+  - 市场数据: ## A股市场数据
+
+请检查网络连接或稍后重试。如果问题持续，请确认股票代码是否正确。 
+[2026-04-05 23:51:44.408] [Core] [INFO] [core.event_bus:61]: [default] [surenwy(aiocqhttp)] 俗人王也/3314229755: /股票 hk2513 
+[2026-04-05 23:51:44.431] [Plug] [INFO] [astrbot_plugin_tradingagents.data_fetcher:47]: 🔧 检测到 curl_cffi，将使用它来模拟真实浏览器 TLS 指纹
+[2026-04-05 23:51:44.432] [Plug] [INFO] [astrbot_plugin_tradingagents.data_fetcher:55]: 🔧 AKShare 已配置 curl_cffi 模拟真实浏览器（Chrome 120）
+[2026-04-05 23:51:44.432] [Plug] [INFO] [astrbot_plugin_tradingagents.data_fetcher:60]: ✅ AKShare 初始化完成
+[2026-04-05 23:51:44.469] [Plug] [INFO] [astrbot_plugin_tradingagents.main:192]: 开始分析股票: hk2513
+[2026-04-05 23:51:49.188] [Plug] [INFO] [astrbot_plugin_tradingagents.trading_graph_langgraph:442]: 开始分析: 港股2513 (2513.HK)
+[2026-04-05 23:51:49.202] [Plug] [INFO] [astrbot_plugin_tradingagents.trading_graph_langgraph:174]: 开始预取数据: 2513.HK
+[2026-04-05 23:51:49.204] [Plug] [INFO] [astrbot_plugin_tradingagents.data_fetcher:73]: akshare 已可用
+[2026-04-05 23:51:49.205] [Plug] [INFO] [astrbot_plugin_tradingagents.data_fetcher:86]: yfinance 已可用
+[2026-04-05 23:51:50.154] [Core] [INFO] [core.event_bus:61]: [default] [surenwy(aiocqhttp)] 爱吃自助的蒜鸟（已吃澳版）/1075225166: 换 
+[2026-04-05 23:51:52.523] [Plug] [WARN] [v4.22.3] [astrbot_plugin_tradingagents.data_fetcher:951]: 获取港股新闻失败: Too Many Requests. Rate limited. Try after a while.
+[2026-04-05 23:51:52.534] [Plug] [WARN] [v4.22.3] [astrbot_plugin_tradingagents.data_fetcher:1112]: 获取港股情绪数据失败: Too Many Requests. Rate limited. Try after a while.
+[2026-04-05 23:51:53.046] [Plug] [WARN] [v4.22.3] [astrbot_plugin_tradingagents.data_fetcher:748]: yfinance获取港股基本面失败: Too Many Requests. Rate limited. Try after a while.
+[2026-04-05 23:51:54.753] [Plug] [WARN] [v4.22.3] [astrbot_plugin_tradingagents.data_fetcher:303]: 获取港股实时行情失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-04-05 23:51:54.932] [Plug] [WARN] [v4.22.3] [astrbot_plugin_tradingagents.data_fetcher:344]: 获取港股历史K线失败: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+[2026-04-05 23:51:54.934] [Plug] [WARN] [v4.22.3] [astrbot_plugin_tradingagents.trading_graph_langgraph:197]: 数据预取不完整: ['市场数据', '基本面数据', '新闻数据']
+[2026-04-05 23:51:54.937] [Plug] [INFO] [astrbot_plugin_tradingagents.trading_graph_langgraph:458]: [进度] 节点完成: data_prefetch (港股2513)
+[2026-04-05 23:51:54.937] [Plug] [INFO] [astrbot_plugin_tradingagents.main:183]: [进度] data_prefetch: ❌ 数据源不齐全，无法继续分析
+[2026-04-05 23:51:55.211] [Plug] [INFO] [astrbot_plugin_tradingagents.trading_graph_langgraph:360]: 生成最终报告: 2513.HK
+[2026-04-05 23:51:55.212] [Plug] [INFO] [astrbot_plugin_tradingagents.trading_graph_langgraph:458]: [进度] 节点完成: report_generator (港股2513)
+[2026-04-05 23:51:55.212] [Plug] [INFO] [astrbot_plugin_tradingagents.main:183]: [进度] report_generator: 📝 正在生成最终报告...
+[2026-04-05 23:51:55.449] [Plug] [WARN] [v4.22.3] [astrbot_plugin_tradingagents.main:197]: 分析因数据不完整而终止: hk2513
+[2026-04-05 23:51:55.455] [Core] [INFO] [respond.stage:184]: Prepare to send - 俗人王也/3314229755: ❌ 数据源不齐全，无法进行分析。
+
+**缺失的信息源**:
+  - 市场数据: 获取港股数据失败: 港股2513.HK的实时行情和历史K线均获取失败
+  - 基本面数据: ## 港股基本面数据
+  - 新闻数据: 暂无港股新闻数据（获取失败: Too Many Requests. Rate limited. Try after a while.）
+
+请检查网络连接或稍后重试。如果问题持续，请确认股票代码是否正确。 

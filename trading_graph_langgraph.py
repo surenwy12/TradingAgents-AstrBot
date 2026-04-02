@@ -130,8 +130,15 @@ class TradingGraphLangGraph:
         # 设置入口点：先进行数据预取
         workflow.add_edge(START, "data_prefetch")
         
-        # 数据预取完成后进入分析师阶段
-        workflow.add_edge("data_prefetch", "market_analyst")
+        # 数据预取完成后：若失败则直接生成最终报告，否则进入分析师阶段
+        workflow.add_conditional_edges(
+            "data_prefetch",
+            self._route_after_data_prefetch,
+            {
+                "market_analyst": "market_analyst",
+                "report_generator": "report_generator",
+            },
+        )
         
         # 分析师链式连接
         workflow.add_edge("market_analyst", "fundamentals_analyst")
@@ -154,6 +161,13 @@ class TradingGraphLangGraph:
         workflow.add_edge("report_generator", END)
         
         return workflow.compile()
+
+    @staticmethod
+    def _route_after_data_prefetch(state: AgentState) -> str:
+        """根据预取结果决定继续分析还是直接结束。"""
+        if state.error:
+            return "report_generator"
+        return "market_analyst"
     
     async def _data_prefetch_node(self, state: AgentState) -> Dict:
         """数据预取节点：一次性并发获取所有数据源"""
@@ -295,6 +309,11 @@ class TradingGraphLangGraph:
     async def _research_manager_node(self, state: AgentState) -> Dict:
         """研究主管节点"""
         logger.info(f"执行研究主管: {state.ticker}")
+
+        # 通用错误短路：上游发生致命错误时跳过本节点
+        if state.error:
+            logger.warning("跳过研究主管：上游错误")
+            return {"debate_report": "⚠️ 因上游数据缺失，跳过辩论综合"}
         
         context = {
             'market_analysis': state.market_analysis,
